@@ -1,0 +1,204 @@
+/* ===== base.css — reset, shriftlar, ranglar (CSS o‘zgaruvchilari) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap");
+
+/* Reset (brauzer standart uslublarini tozalash) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+ol,
+ul,
+menu {
+  list-style: none;
+}
+img,
+svg,
+video,
+canvas,
+iframe {
+  display: block;
+  vertical-align: middle;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+button,
+input,
+select,
+optgroup,
+textarea {
+  font: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+  opacity: 1;
+}
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in oklab, currentColor 50%, transparent);
+  opacity: 1;
+}
+textarea {
+  resize: vertical;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Umumiy elementlar */
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  background: #0b0b0b;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 5px;
+}
+button {
+  text-align: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+::selection {
+  background: #8886;
+}
+button {
+  transition:
+    background 0.18s,
+    color 0.18s,
+    opacity 0.18s,
+    transform 0.18s,
+    border-color 0.18s;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+h1 {
+  font-size: 32px;
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -1.2px;
+}
+kbd {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--secondary);
+}
+
+/* ===== Ranglar va o‘lchamlar ===== */
+.app {
+  --bg: #0b0b0b;
+  --sidebar: #000;
+  --sidebar-border: #2b2b2b;
+  --card: #141414;
+  --card-hover: #1c1c1c;
+  --border: #262626;
+  --subtle-border: #202020;
+  --text: #f2f2f2;
+  --secondary: #858588;
+  --muted: #646467;
+  --active: #202020;
+  --button: #f1f1f1;
+  --button-text: #141414;
+  --success: #4ade80;
+  --pending: #facc15;
+  --danger: #f87171;
+  --button-success: #15803d;
+  --button-pending: #854d0e;
+  --sidebar-width: 248px;
+  --mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.app.light {
+  --bg: #f3f4f6;
+  --sidebar: #fff;
+  --sidebar-border: #d5d9de;
+  --card: #fff;
+  --card-hover: #f7f8fa;
+  --border: #e1e4e8;
+  --subtle-border: #e6e8eb;
+  --text: #0f1419;
+  --secondary: #626a73;
+  --muted: #79828b;
+  --active: #eceef1;
+  --button: #151515;
+  --button-text: #fff;
+  --success: #15803d;
+  --pending: #854d0e;
+  --danger: #dc2626;
+  --button-success: #4ade80;
+  --button-pending: #facc15;
+  --shadow-sm: 0 1px 2px #1018280f, 0 1px 3px #10182812;
+  --shadow-btn: 0 1px 2px #0000002e, 0 4px 12px #00000014;
+}
+.app.is-collapsed,
+.app.is-auto-hide {
+  --sidebar-width: 80px;
+}
+.icon-flip {
+  transform: scaleX(-1);
+}
+.icon-flip-y {
+  transform: rotate(180deg);
+}
